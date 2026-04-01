@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Quiz Portal</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial; }
+
+body {
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.container {
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    width:420px;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 { text-align:center; margin-bottom:15px; }
+
+.toggle { display:flex; margin-bottom:15px; }
+.toggle button {
+    flex:1; padding:10px; border:none; cursor:pointer;
+}
+.active { background:#667eea; color:#fff; }
+
+input { width:100%; padding:8px; margin-bottom:10px; }
+
+.submit-btn {
+    width:100%;
+    padding:10px;
+    background:#667eea;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.hidden { display:none; }
+.question { margin-bottom:15px; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2 id="title">Login</h2>
+
+<div class="toggle">
+<button id="loginBtn" class="active">Login</button>
+<button id="signupBtn">Sign Up</button>
+</div>
+
+<form id="loginForm">
+<input type="email" placeholder="Email" required>
+<input type="password" placeholder="Password" required>
+<button class="submit-btn">Login</button>
+</form>
+
+<form id="signupForm" class="hidden">
+<input type="text" placeholder="Name" required>
+<input type="email" placeholder="Email" required>
+<input type="password" placeholder="Password" required>
+<button class="submit-btn">Create Account</button>
+</form>
+
+<form id="quizForm" class="hidden">
+
+<div class="question">
+<p>1. When was HCL Technologies founded?</p>
+<label><input type="radio" name="q1" value="A"> 1970</label><br>
+<label><input type="radio" name="q1" value="B"> 1976</label><br>
+<label><input type="radio" name="q1" value="C"> 1980</label><br>
+<label><input type="radio" name="q1" value="D"> 1991</label>
+</div>
+
+<div class="question">
+<p>2. Who is the founder of HCL?</p>
+<label><input type="radio" name="q2" value="A"> Shiv Nadar</label><br>
+<label><input type="radio" name="q2" value="B"> Azim Premji</label><br>
+<label><input type="radio" name="q2" value="C"> Narayana Murthy</label><br>
+<label><input type="radio" name="q2" value="D"> Ratan Tata</label>
+</div>
+
+<div class="question">
+<p>3. What does HCL stand for?</p>
+<label><input type="radio" name="q3" value="A"> Hindustan Computer Limited</label><br>
+<label><input type="radio" name="q3" value="B"> Hindustan Computers Limited</label><br>
+<label><input type="radio" name="q3" value="C"> High Computing Languages</label><br>
+<label><input type="radio" name="q3" value="D"> HCL Corporation Limited</label>
+</div>
+
+<div class="question">
+<p>4. Where is HCL headquartered?</p>
+<label><input type="radio" name="q4" value="A"> Mumbai</label><br>
+<label><input type="radio" name="q4" value="B"> Bengaluru</label><br>
+<label><input type="radio" name="q4" value="C"> Noida</label><br>
+<label><input type="radio" name="q4" value="D"> Chennai</label>
+</div>
+
+<div class="question">
+<p>5. HCL motto?</p>
+<label><input type="radio" name="q5" value="A"> Employees First, Customers Second</label><br>
+<label><input type="radio" name="q5" value="B"> Customer is King</label><br>
+<label><input type="radio" name="q5" value="C"> Innovation First</label><br>
+<label><input type="radio" name="q5" value="D"> People First</label>
+</div>
+
+<div class="question">
+<p>6. Current CEO?</p>
+<label><input type="radio" name="q6" value="A"> C Vijayakumar</label><br>
+<label><input type="radio" name="q6" value="B"> Shiv Nadar</label><br>
+<label><input type="radio" name="q6" value="C"> Roshni Nadar</label><br>
+<label><input type="radio" name="q6" value="D"> Vineet Nayar</label>
+</div>
+
+<div class="question">
+<p>7. Current Chairperson?</p>
+<label><input type="radio" name="q7" value="A"> Shiv Nadar</label><br>
+<label><input type="radio" name="q7" value="B"> Roshni Nadar Malhotra</label><br>
+<label><input type="radio" name="q7" value="C"> C Vijayakumar</label><br>
+<label><input type="radio" name="q7" value="D"> Vineet Nayar</label>
+</div>
+
+<div class="question">
+<p>8. HCL sector?</p>
+<label><input type="radio" name="q8" value="A"> Manufacturing</label><br>
+<label><input type="radio" name="q8" value="B"> IT Services</label><br>
+<label><input type="radio" name="q8" value="C"> Pharma</label><br>
+<label><input type="radio" name="q8" value="D"> Telecom only</label>
+</div>
+
+<div class="question">
+<p>9. AI framework?</p>
+<label><input type="radio" name="q9" value="A"> HCL Aria</label><br>
+<label><input type="radio" name="q9" value="B"> HCL DRYiCE</label><br>
+<label><input type="radio" name="q9" value="C"> HCL Compass</label><br>
+<label><input type="radio" name="q9" value="D"> HCL Quantum</label>
+</div>
+
+<div class="question">
+<p>10. IPO year?</p>
+<label><input type="radio" name="q10" value="A"> 1990</label><br>
+<label><input type="radio" name="q10" value="B"> 1999</label><br>
+<label><input type="radio" name="q10" value="C"> 2005</label><br>
+<label><input type="radio" name="q10" value="D"> 2010</label>
+</div>
+
+<button class="submit-btn">Submit Answers</button>
+</form>
+
+</div>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+const quizForm = document.getElementById("quizForm");
+
+const loginBtn = document.getElementById("loginBtn");
+const signupBtn = document.getElementById("signupBtn");
+
+// toggle
+loginBtn.onclick = () => {
+    loginForm.classList.remove("hidden");
+    signupForm.classList.add("hidden");
+};
+
+signupBtn.onclick = () => {
+    signupForm.classList.remove("hidden");
+    loginForm.classList.add("hidden");
+};
+
+// show quiz
+function showQuiz(e){
+    e.preventDefault();
+    loginForm.classList.add("hidden");
+    signupForm.classList.add("hidden");
+    quizForm.classList.remove("hidden");
+}
+
+loginForm.addEventListener("submit", showQuiz);
+signupForm.addEventListener("submit", showQuiz);
+
+// quiz logic
+quizForm.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let answers = {
+        q1: "B",
+        q2: "A",
+        q3: "B",
+        q4: "C",
+        q5: "A",
+        q6: "A",
+        q7: "B",
+        q8: "B",
+        q9: "B",
+        q10: "B"
+    };
+
+    let score = 0;
+
+    for (let key in answers) {
+        let selected = document.querySelector(`input[name="${key}"]:checked`);
+
+        if (!selected) {
+            alert("⚠️ Please answer all questions!");
+            return;
+        }
+
+        if (selected.value === answers[key]) {
+            score++;
+        }
+    }
+
+    if (score >= 6) {
+        window.location.href = "https://www.jmu.edu/april-fools-got-ya.shtml";
+    } else {
+        alert("❌ You scored " + score + "/10. Need at least 6 to pass!");
+    }
+});
+</script>
+
+</body>
+</html>
